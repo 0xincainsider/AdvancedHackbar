@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HackBar</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="hackbar-container">
+        <!-- Header -->
+        <div class="header">
+            <h1>( ˶°ㅁ°) !! HackBar</h1>
+            <span class="version">v3.0</span>
+        </div>
+
+        <!-- URL Section -->
+        <section class="section url-section">
+            <div class="section-header">
+                <span class="section-title">(,,>﹏&lt;,,) URL Manipulation</span>
+            </div>
+            <textarea 
+                id="url-input" 
+                class="url-textarea" 
+                placeholder="Enter URL or select text to manipulate..."
+                spellcheck="false"
+            ></textarea>
+            <div class="button-row">
+                <button class="btn btn-primary" id="btn-load-url" title="Load current page URL">
+                     Load URL
+                </button>
+                <button class="btn btn-secondary" id="btn-split-url" title="Split URL parameters">
+                     Split
+                </button>
+                <button class="btn btn-success" id="btn-execute" title="Execute/Navigate to URL">
+                     Execute
+                </button>
+            </div>
+        </section>
+
+        <!-- Tabs for different payload categories -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="encoding"> Encoding</button>
+            <button class="tab-btn" data-tab="sql"> SQL</button>
+            <button class="tab-btn" data-tab="xss"> XSS</button>
+            <button class="tab-btn" data-tab="other"> Other</button>
+        </div>
+
+        <!-- Tab Contents -->
+        <div class="tab-content">
+            <!-- Encoding Tab -->
+            <div class="tab-pane active" id="tab-encoding">
+                <div class="payload-group">
+                    <h3 class="group-title">URL Encoding</h3>
+                    <div class="button-grid">
+                        <button class="btn btn-payload" data-action="encode" data-method="urlencode">
+                            URL Encode
+                        </button>
+                        <button class="btn btn-payload" data-action="encode" data-method="urldecode">
+                            URL Decode
+                        </button>
+                        <button class="btn btn-payload" data-action="encode" data-method="urlencodeall">
+                            URL Encode All
+                        </button>
+                    </div>
+                </div>
+
+                <div class="payload-group">
+                    <h3 class="group-title">Base64</h3>
+                    <div class="button-grid">
+                        <button class="btn btn-payload" data-action="encode" data-method="base64encode">
+                            Base64 Encode
+                        </button>
+                        <button class="btn btn-payload" data-action="encode" data-method="base64decode">
+                            Base64 Decode
+                        </button>
+                    </div>
+                </div>
+
+                <div class="payload-group">
+                    <h3 class="group-title">Hex</h3>
+                    <div class="button-grid">
+                        <button class="btn btn-payload" data-action="encode" data-method="hexencode">
+                            String to Hex
+                        </button>
+                        <button class="btn btn-payload" data-action="encode" data-method="hexdecode">
+                            Hex to String
+                        </button>
+                    </div>
+                </div>
+
+                <div class="payload-group">
+                    <h3 class="group-title">Hashing</h3>
+                    <div class="button-grid">
+                        <button class="btn btn-payload" data-action="hash" data-method="md5">
+                            MD5
+                        </button>
+                        <button class="btn btn-payload" data-action="hash" data-method="sha1">
+                            SHA1
+                        </button>
+                        <button class="btn btn-payload" data-action="hash" data-method="sha256">
+                            SHA256
+                        </button>
+                        <button class="btn btn-payload" data-action="hash" data-method="sha512">
+                            SHA512
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SQL Tab -->
+            <div class="tab-pane" id="tab-sql">
+                <div class="payload-group">
+                    <h3 class="group-title">Union Based</h3>
+                    <div class="button-grid">
+                        <button class="btn btn-payload" data-action="sql" data-payload="union.basic">
+                            Union Basic
+                        </button>
+                        <button class="btn btn-payload" data-action="sql" data-payload="union.null">
+                            Union NULL
+                        </button>
+                        <button class="btn btn-payload" data-action="sql" data-payload="union.orderBy">
+                            Order By
+                        </button>
+                    </div>
+                </div>
+
+                <div class="payload-group">
+                    <h3 class="group-title">Error Based</h3>
+                    <div class="button-grid">
+                        <button class="btn btn-payload" data-action="sql" data-payload="errorBased.basic">
+                            Error Basic
+                        </button>
+                        <button class="btn btn-payload" data-action="sql" data-payload="errorBased.database">
+                            Extract Database
+                        </button>
+                        <button class="btn btn-payload" data-action="sql" data-payload="errorBased.version">
+                            Extract Version
+                        </button>
+                    </div>
+                </div>
+
+                <div class="payload-group">
+                    <h3 class="group-title">Boolean Based</h3>
+                    <div class="button-grid">
+                        <button class="btn btn-payload" data-action="sql" data-payload="booleanBased.basic">
+                            Boolean True
+                        </button>
+                        <button class="btn btn-payload" data-action="sql" data-payload="booleanBased.false">
+                            Boolean False
+                        </button>
+                        <button class="btn btn-payload" data-action="sql" data-payload="booleanBased.substring">
+                            Substring Extract
+                        </button>
+                    </div>
+                </div>
+
+                <div class="payload-group">
+                    <h3 class="group-title">Time Based</h3>
+                    <div class="button-grid">
+                        <button class="btn btn-payload" data-action="sql" data-payload="timeBased.mysql">
+                            MySQL Sleep
+                        </button>
+                        <button class="btn btn-payload" data-action="sql" data-payload="timeBased.mssql">
+                            MSSQL Waitfor
+                        </button>
+                        <button class="btn btn-payload" data-action="sql" data-payload="timeBased.postgresql">
+                            PostgreSQL Sleep
+                        </button>
+                    </div>
+                </div>
+
+                <div class="payload-group">
+                    <h3 class="group-title">Information Schema</h3>
+                    <div class="button-grid">
+                        <button class="btn btn-payload" data-action="sql" data-payload="information.version">
+                            Version Info
+                        </button>
+                        <button class="btn btn-payload" data-action="sql" data-payload="information.databases">
+                            List Databases
+                        </button>
+                        <button class="btn btn-payload" data-action="sql" data-payload="information.tables">
+                            List Tables
+                        </button>
+                        <button class="btn btn-payload" data-action="sql" data-payload="information.columns">
+                            List Columns
+                        </button>
+                    </div>
+                </div>
+
+                <div class="payload-group">
+                    <h3 class="group-title">WAF Bypass</h3>
+                    <div class="button-grid">
+                        <button class="btn btn-payload" data-action="sql" data-payload="wafBypass.comments">
+                            MySQL Comments
+                        </button>
+                        <button class="btn btn-payload" data-action="sql" data-payload="wafBypass.versionComment">
+                            Version Comment
+                        </button>
+                        <button class="btn btn-payload" data-action="sql" data-payload="wafBypass.caseManipulation">
+                            Case Manipulation
+                        </button>
+                        <button class="btn btn-payload" data-action="sql" data-payload="wafBypass.encoding">
+                            URL Encoding
+                        </button>
+                    </div>
+                </div>
+
+                <div class="payload-group">
+                    <h3 class="group-title">Character Conversion</h3>
+                    <div class="button-grid">
+                        <button class="btn btn-payload" data-action="encode" data-method="mysqlchar">
+                            MySQL CHAR
+                        </button>
+                        <button class="btn btn-payload" data-action="encode" data-method="mssqlchar">
+                            MSSQL CHAR
+                        </button>
+                        <button class="btn btn-payload" data-action="encode" data-method="oraclechar">
+                            Oracle CHR
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- XSS Tab -->
+            <div class="tab-pane" id="tab-xss">
+                <div class="payload-group">
+                    <h3 class="group-title">Basic XSS</h3>
+                    <div class="button-grid">
+                        <button class="btn btn-payload" data-action="xss" data-payload="basic.alert">
+                            Alert Box
+                        </button>
+                        <button class="btn btn-payload" data-action="xss" data-payload="basic.img">
+                            IMG Tag
+                        </button>
+                        <button class="btn btn-payload" data-action="xss" data-payload="basic.svg">
+                            SVG Tag
+                        </button>
+                    </div>
+                </div>
+
+                <div class="payload-group">
+                    <h3 class="group-title">Advanced XSS</h3>
+                    <div class="button-grid">
+                        <button class="btn btn-payload" data-action="xss" data-payload="advanced.domBased">
+                            DOM Based
+                        </button>
+                        <button class="btn btn-payload" data-action="xss" data-payload="advanced.stored">
+                            Stored XSS
+                        </button>
+                        <button class="btn btn-payload" data-action="xss" data-payload="advanced.reflected">
+                            Reflected XSS
+                        </button>
+                    </div>
+                </div>
+
+                <div class="payload-group">
+                    <h3 class="group-title">Filter Bypass</h3>
+                    <div class="button-grid">
+                        <button class="btn btn-payload" data-action="xss" data-payload="bypass.noScript">
+                            No Script Tag
+                        </button>
+                        <button class="btn btn-payload" data-action="xss" data-payload="bypass.encoded">
+                            Encoded Payload
+                        </button>
+                        <button class="btn btn-payload" data-action="xss" data-payload="bypass.polyglot">
+                            Polyglot
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other Tab -->
+            <div class="tab-pane" id="tab-other">
+                <div class="payload-group">
+                    <h3 class="group-title">File Inclusion</h3>
+                    <div class="button-grid">
+                        <button class="btn btn-payload" data-action="payload" data-type="lfi.basic">
+                            Basic LFI
+                        </button>
+                        <button class="btn btn-payload" data-action="payload" data-type="lfi.nullByte">
+                            LFI Null Byte
+                        </button>
+                        <button class="btn btn-payload" data-action="payload" data-type="lfi.wrapper">
+                            PHP Wrapper
+                        </button>
+                        <button class="btn btn-payload" data-action="payload" data-type="rfi.basic">
+                            Basic RFI
+                        </button>
+                    </div>
+                </div>
+
+                <div class="payload-group">
+                    <h3 class="group-title">Command Injection</h3>
+                    <div class="button-grid">
+                        <button class="btn btn-payload" data-action="payload" data-type="cmd.semicolon">
+                            Semicolon (;)
+                        </button>
+                        <button class="btn btn-payload" data-action="payload" data-type="cmd.pipe">
+                            Pipe (|)
+                        </button>
+                        <button class="btn btn-payload" data-action="payload" data-type="cmd.and">
+                            AND (&&)
+                        </button>
+                        <button class="btn btn-payload" data-action="payload" data-type="cmd.or">
+                            OR (||)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Optional Sections -->
+        <section class="section optional-section">
+            <div class="collapsible">
+                <input type="checkbox" id="toggle-post" class="collapsible-checkbox">
+                <label for="toggle-post" class="collapsible-label">
+                     POST Data
+                </label>
+                <div class="collapsible-content">
+                    <textarea 
+                        id="post-data" 
+                        class="data-textarea"
+                        placeholder="name=value&param=data"
+                        spellcheck="false"
+                    ></textarea>
+                </div>
+            </div>
+
+            <div class="collapsible">
+                <input type="checkbox" id="toggle-referer" class="collapsible-checkbox">
+                <label for="toggle-referer" class="collapsible-label">
+                     Referer
+                </label>
+                <div class="collapsible-content">
+                    <textarea 
+                        id="referer-data" 
+                        class="data-textarea"
+                        placeholder="https://example.com"
+                        spellcheck="false"
+                    ></textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- Utilities -->
+        <section class="section utilities-section">
+            <div class="button-row">
+                <button class="btn btn-utility" id="btn-copy" title="Copy to clipboard">
+                    📋 Copy
+                </button>
+                <button class="btn btn-utility" id="btn-clear" title="Clear all fields">
+                    🗑️ Clear
+                </button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <small>HackBar - Security Testing Tool</small>
+        </footer>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
